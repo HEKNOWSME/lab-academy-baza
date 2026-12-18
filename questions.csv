@@ -1,0 +1,113 @@
+id,question,doc,answer
+q01,When does the monthly community work day take place?,umuganda,last Saturday of every month
+q02,What time does Umuganda start and finish?,umuganda,from 08:00 to 11:00
+q03,What does the word umuganda mean in Kinyarwanda?,umuganda,coming together in common purpose
+q04,How many days of forced community labour a year did uburetwa require?,umuganda,60 days of community labor per year
+q05,In which year did the baby gorilla naming ceremony officially start?,kwita-izina,officially launching Kwita Izina in 2005
+q06,How many mountain gorillas have been given names at Kwita Izina?,kwita-izina,438 mountain gorillas
+q07,What are imigongo paintings made of?,imigongo,cow dung and ash
+q08,Who is said to have invented imigongo art?,imigongo,Prince Kakira of Gisaka Kingdom
+q09,On what date was the 2003 constitution approved by referendum?,constitution-of-rwanda,"May 26, 2003"
+q10,What share of voters approved the 2003 constitution?,constitution-of-rwanda,93% voting in favour
+q11,When was the referendum that let the president run for a third term?,constitution-of-rwanda,18 December 2015
+q12,In which languages is the constitution written?,constitution-of-rwanda,"Kinyarwanda, English, and French"
+q13,How many senators sit in the upper house?,senate-rwanda,26 members
+q14,How long do senators serve?,senate-rwanda,eight-year terms
+q15,How many deputies make up the lower house of parliament?,chamber-of-deputies-rwanda,made up of 80 deputies
+q16,Which body appoints a deputy to represent people with disabilities?,chamber-of-deputies-rwanda,Federation of the Associations of the Disabled
+q17,Who was the first woman to preside over the Supreme Court?,supreme-court-of-rwanda,Aloysie Cyanzayire was the first female president
+q18,How many districts is the country divided into?,districts-of-rwanda,divided into 30 districts
+q19,What is a village called in Kinyarwanda?,districts-of-rwanda,"imidugudu, sing. umudugudu"
+q20,How many provinces did Rwanda have before the 2006 reform?,provinces-of-rwanda,composed of 12 provinces
+q21,What were the provinces called until 2002?,provinces-of-rwanda,prefectures (perefegitura)
+q22,What is the ISO code of the Rwandan currency?,rwandan-franc,ISO code: RWF
+q23,Since when has Rwanda issued its own franc?,rwandan-franc,began issuing the Rwandan franc in 1964
+q24,What is shown on the front of the 500 franc note issued in 2013?,rwandan-franc,depicting cows on the front
+q25,Who is the governor of the central bank?,national-bank-of-rwanda,Soraya Munyana Hakuziyaremye
+q26,On which avenue is the central bank's headquarters?,national-bank-of-rwanda,KN6 Avenue
+q27,What is the language called by its speakers in Uganda?,kinyarwanda,"Ikinyakore, Rufumbira, or Urufumbira"
+q28,Which neighbouring language can Kinyarwanda speakers understand?,kinyarwanda,mutually intelligible with Kirundi
+q29,How many noun classes does Kinyarwanda grammar use?,kinyarwanda,16 of the Bantu noun classes
+q30,How large is the Nyungwe forest park?,nyungwe-forest,"approximately 1,019 km2"
+q31,When did Nyungwe become a UNESCO World Heritage site?,nyungwe-forest,"In September 2023, Nyungwe Forest was added"
+q32,How many kinds of primates live in Nyungwe?,nyungwe-forest,13 primate species
+q33,Which volcanoes lie inside Volcanoes National Park?,volcanoes-national-park,"Karisimbi, Bisoke, Muhabura, Gahinga and Sabyinyo"
+q34,When was the gorilla park in the Virunga mountains first created?,volcanoes-national-park,The park was established in 1925
+q35,When did Dian Fossey come to the park?,volcanoes-national-park,She arrived in 1967
+q36,What area does Akagera National Park cover?,akagera-national-park,"covering 1,122 km2"
+q37,When were black rhinos brought back to Akagera?,akagera-national-park,In May 2017
+q38,How many white rhinos were moved to Akagera in 2021?,akagera-national-park,30 white rhinoceros
+q39,When did health insurance become compulsory for everyone?,healthcare-in-rwanda,mandatory for all individuals in 2008
+q40,What is the community health insurance scheme called?,healthcare-in-rwanda,health insurance providers called mutuelles de santé
+q41,How much do the wealthiest people pay for community health insurance?,healthcare-in-rwanda,premiums of US$8 per adult
+q42,How did life expectancy change between 2005 and 2013?,health-in-rwanda,from 55.2 to 64.0
+q43,What was the maternal mortality ratio in 2013?,health-in-rwanda,"320 deaths per 100,000 live births in 2013"
+q44,How deep is Lake Kivu at its deepest point?,lake-kivu,maximum depth of 475 m
+q45,Which river carries water out of Lake Kivu?,lake-kivu,empties into the Ruzizi River
+q46,Which island lies in Lake Kivu?,lake-kivu,"Idjwi, lies in Lake Kivu"
+q47,When did the national airline start flying?,rwandair,began operations on 1 December 2002
+q48,What was the airline's name before it became RwandAir?,rwandair,under the name Rwandair Express
+q49,What was Kigali airport called after independence?,kigali-international-airport,renamed Grégoire Kayibanda International Airport
+q50,How far is the airport from the centre of Kigali?,kigali-international-airport,approximately 5 kilometres (3.1 mi)
+q51,Which company signed the deal to build and run the new Bugesera airport?,bugesera-international-airport,binding agreement with Mota-Engil of Portugal
+q52,When did building work on the Bugesera airport begin?,bugesera-international-airport,"In August 2017, construction began"
+q53,What does the word gacaca mean?,gacaca-court,short grass
+q54,When did the gacaca courts start holding trials?,gacaca-court,began conducting trials in 2002
+q55,What voltage and frequency does the mains electricity use?,energy-in-rwanda,230 V and 50 Hz
+q56,Which plug and socket type is the official standard?,energy-in-rwanda,Type G (BS 1363)
+q57,What share of electricity comes from hydropower?,energy-in-rwanda,53% of electricity is generated by hydropower
+q58,What does the KivuWatt project do?,energy-in-rwanda,extract natural gas dissolved in Lake Kivu
+q59,Which institution regulates telecoms?,telecommunications-in-rwanda,Rwanda Utilities Regulatory Authority (RURA)
+q60,Which two operators dominate mobile phone service?,telecommunications-in-rwanda,MTN Rwanda and Airtel Rwanda
+q61,Can you travel around Rwanda by train?,transport-in-rwanda,There are currently no railways in Rwanda
+q62,On which side of the road do vehicles drive?,transport-in-rwanda,drive on the right-hand side of the road
+q63,How many kilometres of the road network are paved?,transport-in-rwanda,"1,000 km (620 mi) are paved"
+q64,In which year was the University of Rwanda formed?,university-of-rwanda,Formed in 2013 through the merger
+q65,How many students did the University of Rwanda have in 2021-2022?,university-of-rwanda,"31,506 students"
+q66,How many victims are buried at the Kigali Genocide Memorial?,kigali-genocide-memorial,"remains of over 250,000 people are interred"
+q67,In which part of Kigali is the genocide memorial?,kigali-genocide-memorial,are in Gisozi
+q68,Which organisation runs the Kigali Genocide Memorial?,kigali-genocide-memorial,managed and run by the Aegis Trust
+q69,How much coffee does Rwanda grow in a year?,coffee-production-in-rwanda,"between 20,000 and 22,000 metric tons"
+q70,When did Rwanda first export roasted coffee beans?,coffee-production-in-rwanda,first roasted bean exports occurring in April 2018
+q71,What is the longest river that lies entirely within Rwanda?,nyabarongo-river,it is the longest river entirely in Rwanda
+q72,How long is the Nyabarongo river?,nyabarongo-river,351 km (218 mi)
+q73,What was the population in 2021?,demographics-of-rwanda,"13,461,888 in 2021"
+q74,How many people live per square kilometre?,demographics-of-rwanda,500 inhabitants per square kilometre
+q75,What is the name of the national dance troupe?,music-of-rwanda,Ballet National Urukerereza
+q76,What are the staple foods?,rwandan-cuisine,"rice, bananas, plantains, sweet potatoes, ugali, beans, and cassava"
+q77,On what date did Rwanda become independent?,rwanda,independence on 1 July 1962
+q78,How much does a gorilla trekking permit cost a foreign visitor?,rwanda,"permits cost US$1,500 for foreigners"
+q79,What are the official languages?,rwanda,"Kinyarwanda, English, French, and Swahili are all official languages"
+q80,When was Kigali founded?,kigali,Founded in 1907 as a German administrative outpost
+q81,Who chose the site where Kigali was built?,kigali,"Richard Kandt, the colonial resident, chose the site"
+q82,How many spectators can Amahoro Stadium hold?,amahoro-stadium,"With a capacity of 45,508"
+q83,How many people fit in the BK Arena?,bk-arena,"10,000 capacity indoor arena"
+q84,On what date did Rwanda join the East African Community?,east-african-community,Burundi and Rwanda joined the EAC on 6 July 2009
+q85,When was the East African Community revived?,east-african-community,revived on 7 July 2000
+q86,When was the Rwandan Patriotic Front founded?,rwandan-patriotic-front,founded in December 1987
+q87,Can tourists bring plastic bags into Rwanda?,tourism-in-rwanda,Plastic bags are banned in Rwanda
+q88,How many cows did the One Cow per Poor Family programme give out in 2018?,economy-of-rwanda,"distributed 341,065 cows in 2018"
+q89,What share of gorilla permit money goes back to local communities?,mountain-gorilla,10% of this revenue must be returned to the community
+q90,When did Rwanda join the Commonwealth?,politics-of-rwanda,joined the Commonwealth of Nations in 2009
+q91,Who does the head of the Rwanda Development Board report to?,rwanda-development-board,reports directly to the president of Rwanda
+q92,When did the Tour du Rwanda cycling race begin?,tour-du-rwanda,cycling race started in 1988
+q93,What is the national football team's nickname?,rwanda-national-football-team,nickname Amavubi
+q94,When was Paul Kagame born?,paul-kagame,born on 23 October 1957
+q95,When did the genocide against the Tutsi take place?,rwandan-genocide,from 7 April to 19 July 1994
+q96,When did Gishwati-Mukura become a national park?,gishwati-forest,part of Gishwati-Mukura National Park in 2015
+q97,How much does a bus ticket from Kigali to Huye cost?,,
+q98,What is the monthly minimum wage?,,
+q99,What is the speed limit on national roads?,,
+q100,How many hospital beds does King Faisal Hospital have?,,
+q101,What is the VAT rate on restaurant meals?,,
+q102,Who is the mayor of Huye district?,,
+q103,What policy interest rate did the central bank set this year?,,
+q104,How much does a driving licence cost?,,
+q105,What is the phone number of the Rwanda Revenue Authority?,,
+q106,At what time does the school day start?,,
+q107,How many cows did the Girinka programme give out in 2023?,,
+q108,Who designed the Kigali Convention Centre?,,
+q109,When is the next Kwita Izina ceremony?,,
+q110,How many people live in Nyamasheke district?,,
+q111,What is the exchange rate of the franc to the euro today?,,
+q112,Which hospital in Kigali has the shortest waiting time?,,

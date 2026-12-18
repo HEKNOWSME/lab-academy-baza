@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt      # NumPy and pytest only: no model download, no API key
+      - run: pytest -q
+      - name: The desk as served passes its gate (model scores replayed)
+        run: python baza.py rwanda_docs.json --evaluate questions.csv --scores sentence_scores.json --gate | tee gate.json
+      - name: The words-only fallback, for the record (not gated)
+        run: python baza.py rwanda_docs.json --evaluate questions.csv | tee words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: |
+            gate.json
+            words.json
+          retention-days: 7
