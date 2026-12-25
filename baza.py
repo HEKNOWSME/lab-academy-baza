@@ -550,6 +550,144 @@ def answer_report(index, chunks, questions, **options):
     return dict(sorted(counts.items()))
 
 
+# ---------- ivf
+def nearest_centre(vectors, centres):
+    """For every vector, the number of its nearest centre (the smallest distance)."""
+    return np.argmin((centres ** 2).sum(1) - 2 * vectors @ centres.T, axis=1)
+
+
+def kmeans(vectors, k, steps=10, seed=0):
+    """k centres for a set of vectors (k-means): start at k vectors drawn at random; then, `steps` times, give every
+    vector to its nearest centre and move each centre to the mean of its vectors. A centre that gets no vector stays."""
+    rng = np.random.default_rng(seed)
+    centres = vectors[rng.choice(len(vectors), k, replace=False)].astype(np.float32)
+    for _ in range(steps):
+        cell = nearest_centre(vectors, centres)
+        sums = np.zeros_like(centres)
+        np.add.at(sums, cell, vectors)                                  # add every vector to the sum of its cell
+        counts = np.bincount(cell, minlength=k)[:, None]
+        centres = np.where(counts > 0, sums / np.maximum(counts, 1), centres)
+    return centres
+
+
+class IVF:
+    """An inverted file index (Lab 15): every vector is kept in the cell of its nearest centre, cell after cell. A search
+    compares the question with the centres first, then only with the vectors of the `nprobe` best cells. A centre is the
+    mean of its cell, so its dot product with the question is the average similarity of the vectors inside."""
+
+    def __init__(self, vectors, centres):
+        cell = nearest_centre(vectors, centres)
+        self.order = np.argsort(cell, kind="stable")                   # row numbers, sorted by cell
+        self.vectors = vectors[self.order]                              # so that every cell is one block of rows
+        self.starts = np.searchsorted(cell[self.order], np.arange(len(centres) + 1))
+        self.centres = centres
+
+    def sizes(self):
+        """How many vectors each cell holds."""
+        return np.diff(self.starts)
+
+    def search(self, query, k=10, nprobe=8):
+        """The k most similar rows in the `nprobe` best cells, best first, and how many vectors were compared."""
+        near = np.argsort(-(self.centres @ query), kind="stable")[:nprobe]
+        rows = np.concatenate([np.arange(self.starts[c], self.starts[c + 1]) for c in near])
+        similarity = np.concatenate([self.vectors[self.starts[c]:self.starts[c + 1]] @ query for c in near])
+        best = rows[np.argsort(-similarity, kind="stable")[:k]]
+        return [int(i) for i in self.order[best]], len(rows)
+
+
+# ---------- graph
+def walk(vectors, links, query, entry, ef):
+    """Best-first search in a graph (Lab 15): start at `entry`, keep the `ef` most similar nodes found so far, and always
+    open the most similar node not opened yet: compare the query with its neighbours. Stop when that node is worse than
+    every node kept. Returns [(similarity, node), ...], best first, and how many vectors were compared."""
+    import heapq
+    first = float(vectors[entry] @ query)
+    todo, kept, seen, compared = [(-first, entry)], [(first, entry)], {entry}, 1
+    while todo:
+        similarity, node = heapq.heappop(todo)
+        if -similarity < kept[0][0]:                                    # worse than everything kept: done
+            break
+        new = [n for n in links[node] if n not in seen]
+        seen.update(new)
+        if not new:
+            continue
+        compared += len(new)
+        for n, s in zip(new, (vectors[new] @ query).tolist()):
+            if len(kept) < ef or s > kept[0][0]:
+                heapq.heappush(todo, (-s, n))
+                heapq.heappush(kept, (s, n))
+                if len(kept) > ef:
+                    heapq.heappop(kept)                                  # drop the worst one kept
+    return sorted(kept, reverse=True), compared
+
+
+def graph_search(vectors, graph, query, k=10, ef=32):
+    """HNSW search: one greedy step at a time through the upper layers (few nodes, long links), then a best-first search
+    with `ef` in the bottom layer, where every node lives. Returns the k best rows and how many vectors were compared."""
+    entry, compared = graph["entry"], 0
+    for links in graph["layers"][:0:-1]:                                # from the top layer down to layer 1
+        found, n = walk(vectors, links, query, entry, 1)
+        entry, compared = found[0][1], compared + n
+    found, n = walk(vectors, graph["layers"][0], query, entry, max(ef, k))
+    return [node for _, node in found[:k]], compared + n
+
+
+# ---------- graph_build
+def build_graph(vectors, M=16, ef_construction=64, seed=0):
+    """An HNSW graph (Malkov and Yashunin), built one vector after the other. Each vector draws its top layer: all live
+    in layer 0, about 1 in M also in layer 1, 1 in M x M in layer 2, and so on. On each of its layers it searches the graph
+    built so far, links to its M most similar nodes, and they link back. A node keeps at most 2 x M links in layer 0 and
+    M above: when it has more, it keeps the most similar ones."""
+    rng = np.random.default_rng(seed)
+    levels = np.floor(-np.log(1 - rng.random(len(vectors))) / np.log(M)).astype(int)
+    layers = [{} for _ in range(levels.max() + 1)]
+    entry, top = 0, int(levels[0])
+    for layer in range(top + 1):
+        layers[layer][0] = []
+    for node in range(1, len(vectors)):
+        query, level, start = vectors[node], int(levels[node]), entry
+        for layer in range(top, level, -1):                             # above its own layers: one greedy step
+            start = walk(vectors, layers[layer], query, start, 1)[0][0][1]
+        for layer in range(min(level, top), -1, -1):
+            found, _ = walk(vectors, layers[layer], query, start, ef_construction)
+            limit = 2 * M if layer == 0 else M
+            layers[layer][node] = [n for _, n in found[:M]]
+            for n in layers[layer][node]:
+                links = layers[layer][n] + [node]
+                if len(links) > limit:                                  # too many links: keep the most similar
+                    similarity = vectors[links] @ vectors[n]
+                    links = [links[i] for i in np.argsort(-similarity, kind="stable")[:limit]]
+                layers[layer][n] = links
+            start = found[0][1]
+        for layer in range(top + 1, level + 1):
+            layers[layer][node] = []
+        if level > top:
+            entry, top = node, level
+    return {"entry": entry, "M": M, "layers": layers}
+
+
+# ---------- pq
+def train_pq(vectors, pieces=48, codes=256, steps=10, seed=0):
+    """Product quantisation (Lab 15): cut every vector into `pieces` short pieces, and find for each piece `codes`
+    typical values with k-means (its codebook). Returns the codebooks: pieces x codes x numbers per piece."""
+    d = vectors.shape[1] // pieces
+    return np.stack([kmeans(vectors[:, j * d:(j + 1) * d], codes, steps, seed + j) for j in range(pieces)])
+
+
+def pq_encode(vectors, books):
+    """Every vector as one byte per piece: the number of the nearest typical value in that piece's codebook."""
+    pieces, _, d = books.shape
+    return np.stack([nearest_centre(vectors[:, j * d:(j + 1) * d], books[j]) for j in range(pieces)], 1).astype(np.uint8)
+
+
+def pq_scores(codes, books, query):
+    """The approximate similarity of a query to every coded vector: one table (query piece x typical value), then one
+    look-up per piece and a sum. No vector is decoded."""
+    pieces, _, d = books.shape
+    table = np.einsum("pcd,pd->pc", books, query.reshape(pieces, d))
+    return table[np.arange(pieces), codes].sum(1)
+
+
 # ---------- cli
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Answer questions from documents, with sources.")
